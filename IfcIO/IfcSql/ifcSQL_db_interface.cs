@@ -62,6 +62,10 @@ else if (field.FieldType==typeof(System.Int64))     return field.GetValue(this).
 else if (field.FieldType==typeof(Nullable<double>)) { if (field.GetValue(this)==null) return "null"; else return field.GetValue(this).ToString();}
 else if (field.FieldType==typeof(System.Boolean))   return (field.GetValue(this).ToString()=="True")?"-1":"0";
 else if (field.FieldType==typeof(System.Byte))      return field.GetValue(this).ToString();
+else if  (field.FieldType==typeof(SqlGeometry))     { SqlGeometry g = (SqlGeometry)field.GetValue(this);if (g.IsNull) return "NULL";
+                                                      return $"geometry::STGeomFromText('{g}', {g.STSrid.Value})";
+                                                    }
+
 else return "unknown Type "+field.FieldType.ToString();
 }//................................................................................................
 public virtual void Load(TableBase rows){}
